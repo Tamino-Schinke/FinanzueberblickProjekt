@@ -1,11 +1,11 @@
 package finanzueberblick.model.dto;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 @Builder
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class CategoryDTO {
     private String category;
     private double priceLimit;
@@ -13,11 +13,5 @@ public class CategoryDTO {
    public CategoryDTO(String category)
     {
         this.category = category;
-    }
-    public CategoryDTO(String category,double priceLimit, double spentSoFar)
-    {
-        this.category = category;
-        this.priceLimit = priceLimit;
-        this.spentSoFar = spentSoFar;
     }
 }

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finanzplanung – Fixkosten eintragen</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+
+  <header id="app-header"></header>
+
+  <main class="page">
+    <h1 class="page__title">Fixkosten eintragen</h1>
+
+    <!-- Entry form -->
+    <section class="card">
+      <h2 class="card__title">Neuer Eintrag</h2>
+
+      <form id="fixed-cost-form" class="form-grid">
+        <div class="field">
+          <label class="field__label" for="category-select">Kategorie</label>
+          <div class="combobox">
+            <select id="category-select" class="field__input combobox__select" required></select>
+            <button id="add-category-button" class="btn btn--icon" type="button" title="Neue Kategorie erstellen">+</button>
+          </div>
+          <span id="price-goal-hint" class="field__hint"></span>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="month-input">Monat / Jahr</label>
+          <input id="month-input" class="field__input" type="month" required>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="amount-input">Betrag (€)</label>
+          <input id="amount-input" class="field__input" type="number" min="0" step="0.01" required>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="purpose-input">Verwendungszweck (optional)</label>
+          <input id="purpose-input" class="field__input" type="text" maxlength="200">
+        </div>
+
+        <div class="field field--checkbox">
+          <input id="paid-checkbox" type="checkbox">
+          <label for="paid-checkbox">Schon bezahlt?</label>
+        </div>
+      </form>
+
+      <div class="card__actions">
+        <button id="add-to-list-button" class="btn btn--primary" type="submit" form="fixed-cost-form">Zur Liste hinzufügen</button>
+      </div>
+    </section>
+
+    <!-- Pending list -->
+    <section class="card">
+      <h2 class="card__title">Einträge zum Speichern</h2>
+
+      <div class="data-table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Kategorie</th>
+              <th>Monat</th>
+              <th>Betrag</th>
+              <th>Bezahlt</th>
+              <th>Verwendungszweck</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="pending-list-body"></tbody>
+        </table>
+      </div>
+
+      <div class="card__actions">
+        <button id="save-all-button" class="btn btn--primary" type="button">Alle speichern</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/fixed-costs-page.js"></script>
+</body>
+</html>

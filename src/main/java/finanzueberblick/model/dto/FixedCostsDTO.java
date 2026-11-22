@@ -6,15 +6,18 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.time.YearMonth;
+
 @Builder
 @Getter
 @Setter
 @AllArgsConstructor
-public class GoalDTO {
+public class FixedCostsDTO {
     private boolean alreadyPaid;
     @NotNull
     private String category;
     private LocalDateTime dateOfRegestration;
+    private YearMonth dateOfPaid;
     private String intendedUse;
 
 }

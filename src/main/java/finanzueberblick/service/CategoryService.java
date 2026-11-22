@@ -12,7 +12,7 @@ import java.util.List;
 @Service
 public class CategoryService {
     @Autowired
-    GoalService goalService;
+    FixedCostsService fixedCostsService;
     @Autowired
     private CategoryRepository categoryRepo;
     @Autowired
@@ -23,7 +23,7 @@ public class CategoryService {
       List<CategoryEntity>  categoryEntities = categoryMap.toEntityList(categorys);
         for (CategoryEntity category : categoryEntities) {
             if (categoryRepo.findByCategory(category.getCategory()).isEmpty()) {
-                goalService.saveNewCategory(category);
+                fixedCostsService.saveNewCategory(category);
             }
         }
         return categoryMap.toDTOs(categoryEntities);

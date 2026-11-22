@@ -6,13 +6,14 @@ import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
+import java.time.YearMonth;
 
 @Entity
 @Builder
 @Getter
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class GoalEntity {
+public class FixedCostsEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -22,5 +23,7 @@ public class GoalEntity {
     @Column(nullable = false, updatable = false)
     @CreationTimestamp
     private LocalDateTime dateOfRegestration;
+    @Column(nullable=false)
+    private YearMonth dateOfPaid;
     private String intendedUse;
 }
