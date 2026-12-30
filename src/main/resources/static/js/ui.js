@@ -6,7 +6,7 @@
 const APP_NAME = "Finanzplanung";
 
 const NAVIGATION_ITEMS = [
-  { id: "fixed-costs", label: "Daten eintragen", href: "/fixed-costs.html" },
+  { id: "index", label: "Daten eintragen", href: "/index.html" },
   { id: "manage-data", label: "Daten verwalten", href: "/manage-data.html" }
 ];
 
@@ -58,12 +58,12 @@ function getCurrentMonthValue() {
 }
 
 /* ---------- Category select helper ---------- */
-function fillCategorySelect(selectElement, categories, selectedId) {
+function fillCategorySelect(selectElement, category, selectedId) {
   selectElement.innerHTML =
     '<option value="">Kategorie auswählen …</option>' +
-    categories.map(function (category) {
-      const selected = String(category.id) === String(selectedId) ? " selected" : "";
-      return '<option value="' + category.id + '"' + selected + ">" + escapeHtml(category.name) + "</option>";
+    category.map(function (category) {
+      const selected = category.category === selectedId ? " selected" : "";
+      return '<option value="' + escapeHtml(category.category) + '"' + selected + ">" + escapeHtml(category.category) + "</option>";
     }).join("");
 }
 
@@ -91,7 +91,7 @@ function openCategoryDialog() {
 
     form.addEventListener("submit", function () {
       result = {
-        name: form.elements.name.value.trim(),
+        category: form.elements.name.value.trim(),
         priceGoal: parseFloat(form.elements.priceGoal.value)
       };
     });

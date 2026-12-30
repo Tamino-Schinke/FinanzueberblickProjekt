@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const pendingListBody = document.getElementById("pending-list-body");
   const saveAllButton = document.getElementById("save-all-button");
 
-  let categories = [];
+  let category = [];
   let pendingFixedCosts = [];
 
   monthInput.value = getCurrentMonthValue();
@@ -25,8 +25,9 @@ document.addEventListener("DOMContentLoaded", function () {
   /* ---------- Categories ---------- */
   async function loadCategories(selectedId) {
     try {
-      categories = await CategoryApi.getAll();
-      fillCategorySelect(categorySelect, categories, selectedId);
+      category = await CategoryApi.getAll();
+      console.log("categories: ", category)
+      fillCategorySelect(categorySelect, category, selectedId);
       updatePriceGoalHint();
     } catch (error) {
       showToast("Kategorien konnten nicht geladen werden: " + error.message, "error");
@@ -34,8 +35,8 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function updatePriceGoalHint() {
-    const category = categories.find(function (c) { return String(c.id) === categorySelect.value; });
-    priceGoalHint.textContent = category ? "Preisziel: " + formatCurrency(category.priceGoal) + " / Monat" : "";
+    const categorys = category.find(function (c) { return c.category === categorySelect.value; });
+    priceGoalHint.textContent = categorys ? "Preisziel: " + formatCurrency(category.priceGoal) + " / Monat" : "";
   }
 
   categorySelect.addEventListener("change", updatePriceGoalHint);
@@ -45,7 +46,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!newCategory) return;
     try {
       const created = await CategoryApi.create(newCategory);
-      await loadCategories(created.id);
+      await loadCategories(created.category);
       showToast("Kategorie erstellt");
     } catch (error) {
       showToast("Kategorie konnte nicht erstellt werden: " + error.message, "error");
@@ -72,26 +73,26 @@ document.addEventListener("DOMContentLoaded", function () {
     }).join("");
   }
 
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    const category = categories.find(function (c) { return String(c.id) === categorySelect.value; });
-    if (!category) {
-      showToast("Bitte wähle eine Kategorie aus", "error");
-      return;
-    }
-    pendingFixedCosts.push({
-      categoryId: category.id,
-      categoryName: category.name,
-      month: monthInput.value,
-      amount: parseFloat(amountInput.value),
-      paid: paidCheckbox.checked,
-      purpose: purposeInput.value.trim()
-    });
-    amountInput.value = "";
-    purposeInput.value = "";
-    paidCheckbox.checked = false;
-    renderPendingList();
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  const selected = category.find(function (c) { return c.category === categorySelect.value; });
+  if (!selected) {
+    showToast("Bitte wähle eine Kategorie aus", "error");
+    return;
+  }
+  pendingFixedCosts.push({
+    categoryId: selected.id,
+    categoryName: selected.category,
+    month: monthInput.value,
+    amount: parseFloat(amountInput.value),
+    paid: paidCheckbox.checked,
+    purpose: purposeInput.value.trim()
   });
+  amountInput.value = "";
+  purposeInput.value = "";
+  paidCheckbox.checked = false;
+  renderPendingList();
+});
 
   pendingListBody.addEventListener("click", function (event) {
     const index = event.target.getAttribute("data-remove-index");
@@ -103,11 +104,12 @@ document.addEventListener("DOMContentLoaded", function () {
   saveAllButton.addEventListener("click", async function () {
     const payload = pendingFixedCosts.map(function (item) {
       return {
-        categoryId: item.categoryId,
-        month: item.month,
-        amount: item.amount,
-        paid: item.paid,
-        purpose: item.purpose
+      alreadyPaid: item.paid,
+        category: item.categoryName,
+         amount: item.amount,
+        dateOfPaid: item.month,
+        intendedUse: item.purpose
+
       };
     });
     try {

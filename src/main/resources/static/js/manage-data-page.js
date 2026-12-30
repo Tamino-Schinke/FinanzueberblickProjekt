@@ -11,14 +11,14 @@ document.addEventListener("DOMContentLoaded", function () {
   const filterMonthInput = document.getElementById("filter-month-input");
   const fixedCostTableBody = document.getElementById("fixed-cost-table-body");
 
-  let categories = [];
+  let category = [];
 
   filterMonthInput.value = getCurrentMonthValue();
 
   /* ---------- Categories ---------- */
   async function loadCategories() {
     try {
-      categories = await CategoryApi.getAll();
+      category = await CategoryApi.getAll();
       renderCategories();
       await loadFixedCosts(); // category dropdowns depend on this list
     } catch (error) {
@@ -27,13 +27,13 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function renderCategories() {
-    if (categories.length === 0) {
+    if (category.length === 0) {
       categoryTableBody.innerHTML = '<tr><td class="data-table__empty" colspan="3">Noch keine Kategorien</td></tr>';
       return;
     }
-    categoryTableBody.innerHTML = categories.map(function (category) {
+    categoryTableBody.innerHTML = category.map(function (category) {
       return '<tr data-id="' + category.id + '">' +
-        '<td><input class="field__input" data-field="name" value="' + escapeHtml(category.name) + '"></td>' +
+        '<td><input class="field__input" data-field="name" value="' + escapeHtml(category.category) + '"></td>' +
         '<td><input class="field__input" data-field="priceGoal" type="number" min="0" step="0.01" value="' + category.priceGoal + '"></td>' +
         '<td><div class="data-table__actions">' +
         '<button class="btn btn--primary btn--small" data-action="save">Speichern</button>' +
@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", function () {
     try {
       if (action === "save") {
         await CategoryApi.update(id, {
-          name: row.querySelector('[data-field="name"]').value.trim(),
+          category: row.querySelector('[data-field="name"]').value.trim(),
           priceGoal: parseFloat(row.querySelector('[data-field="priceGoal"]').value)
         });
         showToast("Kategorie gespeichert");
@@ -96,9 +96,9 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
     fixedCostTableBody.innerHTML = fixedCosts.map(function (item) {
-      const options = categories.map(function (category) {
+      const options = category.map(function (category) {
         const selected = String(category.id) === String(item.categoryId) ? " selected" : "";
-        return '<option value="' + category.id + '"' + selected + ">" + escapeHtml(category.name) + "</option>";
+        return '<option value="' + category.id + '"' + selected + ">" + escapeHtml(category.category) + "</option>";
       }).join("");
 
       return '<tr data-id="' + item.id + '">' +

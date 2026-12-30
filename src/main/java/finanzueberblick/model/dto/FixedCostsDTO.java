@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.YearMonth;
 
@@ -16,6 +17,8 @@ public class FixedCostsDTO {
     private boolean alreadyPaid;
     @NotNull
     private String category;
+    @NotNull
+    private BigDecimal amount;
     private LocalDateTime dateOfRegestration;
     private YearMonth dateOfPaid;
     private String intendedUse;
